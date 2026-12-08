@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#237a43" />
+
+    <title>Vizinhança Contra a Dengue</title>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <div class="logo">🦟</div>
+
+        <h1>Vizinhança Contra a Dengue</h1>
+        <p class="subtitle">Juntos podemos proteger nossa comunidade.</p>
+
+        <form id="loginForm">
+          <label for="loginEmail">E-mail</label>
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="Digite seu e-mail"
+            required
+          />
+
+          <label for="loginPassword">Senha</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Digite sua senha"
+            required
+          />
+
+          <button type="submit" class="btn btn-primary">Entrar</button>
+        </form>
+
+        <button id="demoLogin" class="btn btn-outline">
+          Acessar demonstração
+        </button>
+
+        <button id="showRegister" class="text-button">
+          Ainda não tem cadastro? Cadastre-se
+        </button>
+
+        <form id="registerForm" class="hidden">
+          <h2>Cadastrar morador</h2>
+
+          <label for="registerName">Nome</label>
+          <input
+            type="text"
+            id="registerName"
+            placeholder="Seu nome"
+            required
+          />
+
+          <label for="registerEmail">E-mail</label>
+          <input
+            type="email"
+            id="registerEmail"
+            placeholder="Seu e-mail"
+            required
+          />
+
+          <label for="registerPassword">Senha</label>
+          <input
+            type="password"
+            id="registerPassword"
+            minlength="6"
+            placeholder="Mínimo de 6 caracteres"
+            required
+          />
+
+          <button class="btn btn-primary" type="submit">Criar cadastro</button>
+
+          <button type="button" id="showLogin" class="text-button">
+            Voltar para o acesso
+          </button>
+        </form>
+
+        <p class="demo-warning">
+          Versão demonstrativa acadêmica. Não utilize senhas reais.
+        </p>
+      </div>
+    </div>
+
+    <div id="app" class="hidden">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon">🦟</span>
+          <div>
+            <h2>Vizinhança Contra a Dengue</h2>
+            <small>Prevenção começa com a comunidade</small>
+          </div>
+        </div>
+
+        <div class="user-area">
+          <span id="userName">Morador</span>
+          <button id="logoutButton" class="logout-button">Sair</button>
+        </div>
+      </header>
+
+      <nav class="navigation" aria-label="Navegação principal">
+        <button class="nav-button active" data-page="home">Início</button>
+        <button class="nav-button" data-page="register">Nova ocorrência</button>
+        <button class="nav-button" data-page="occurrences">Ocorrências</button>
+      </nav>
+
+      <main class="main-content">
+        <section id="homePage" class="page">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">SAÚDE E PREVENÇÃO</span>
+              <h1>Vamos combater a dengue juntos?</h1>
+              <p>
+                Identifique possíveis focos de água parada e ajude a proteger
+                sua comunidade.
+              </p>
+              <button class="btn btn-light" data-go="register">
+                Registrar possível foco
+              </button>
+            </div>
+            <div class="banner-icon">🌿</div>
+          </div>
+
+          <h2 class="section-title">Resumo da comunidade</h2>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span>📋</span>
+              <h3 id="totalCount">0</h3>
+              <p>Ocorrências registradas</p>
+            </article>
+
+            <article class="stat-card">
+              <span>⚠️</span>
+              <h3 id="pendingCount">0</h3>
+              <p>Aguardando análise</p>
+            </article>
+
+            <article class="stat-card">
+              <span>🔎</span>
+              <h3 id="progressCount">0</h3>
+              <p>Em análise</p>
+            </article>
+
+            <article class="stat-card">
+              <span>✓</span>
+              <h3 id="resolvedCount">0</h3>
+              <p>Resolvidas</p>
+            </article>
+          </div>
+
+          <div class="information-card">
+            <h2>💚 Faça sua parte</h2>
+            <p>
+              Evite deixar recipientes com água parada, mantenha caixas d'água
+              fechadas e comunique possíveis focos encontrados na vizinhança.
+            </p>
+          </div>
+
+          <div class="information-card">
+            <h2>Como funciona?</h2>
+            <div class="steps">
+              <div>
+                <span>1</span>
+                <p>Identifique um possível foco.</p>
+              </div>
+              <div>
+                <span>2</span>
+                <p>Registre a ocorrência.</p>
+              </div>
+              <div>
+                <span>3</span>
+                <p>Acompanhe a situação.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="registerPage" class="page hidden">
+          <div class="page-heading">
+            <h1>Registrar possível foco</h1>
+            <p>
+              Informe os dados do local onde foi identificada uma possível
+              situação de risco.
+            </p>
+          </div>
+
+          <form id="occurrenceForm" class="form-card">
+            <label for="description"> Descrição do possível foco * </label>
+            <textarea
+              id="description"
+              rows="3"
+              maxlength="500"
+              placeholder="Descreva o que foi encontrado..."
+              required
+            ></textarea>
+
+            <label for="address">Endereço *</label>
+            <input
+              type="text"
+              id="address"
+              placeholder="Ex.: Rua das Flores, 120"
+              required
+            />
+
+            <label for="neighborhood">Bairro *</label>
+            <input
+              type="text"
+              id="neighborhood"
+              placeholder="Nome do bairro"
+              required
+            />
+
+            <div class="two-columns">
+              <div>
+                <label for="latitude">Latitude (opcional)</label>
+                <input
+                  type="number"
+                  step="any"
+                  id="latitude"
+                  placeholder="-10.0000"
+                />
+              </div>
+
+              <div>
+                <label for="longitude">Longitude (opcional)</label>
+                <input
+                  type="number"
+                  step="any"
+                  id="longitude"
+                  placeholder="-62.0000"
+                />
+              </div>
+            </div>
+
+            <label for="photo">Fotografia (opcional)</label>
+            <input
+              type="file"
+              id="photo"
+              accept="image/jpeg,image/png,image/webp"
+            />
+
+            <div id="photoPreview" class="photo-preview hidden">
+              <img id="previewImage" alt="Pré-visualização da fotografia" />
+              <button type="button" id="removePhoto" class="text-button">
+                Remover fotografia
+              </button>
+            </div>
+
+            <p class="form-hint">
+              * Campos obrigatórios. Não se aproxime de locais perigosos para
+              fotografar.
+            </p>
+
+            <button type="submit" class="btn btn-primary">
+              Registrar ocorrência
+            </button>
+
+            <button type="reset" class="btn btn-outline">
+              Limpar formulário
+            </button>
+          </form>
+        </section>
+
+        <section id="occurrencesPage" class="page hidden">
+          <div class="page-heading">
+            <h1>Ocorrências registradas</h1>
+            <p>Consulte os possíveis focos identificados na comunidade.</p>
+          </div>
+
+          <div class="filter-card">
+            <label for="searchInput">Pesquisar ocorrência</label>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Buscar por endereço ou descrição"
+            />
+
+            <label for="statusFilter">Filtrar por situação</label>
+            <select id="statusFilter">
+              <option value="all">Todas as situações</option>
+              <option value="pending">Aguardando análise</option>
+              <option value="progress">Em análise</option>
+              <option value="resolved">Resolvida</option>
+            </select>
+          </div>
+
+          <div id="occurrenceList" class="occurrence-list"></div>
+
+          <div id="emptyMessage" class="empty-message hidden">
+            <span>📋</span>
+            <h3>Nenhuma ocorrência encontrada</h3>
+            <p>Registre um possível foco para começar.</p>
+          </div>
+
+          <div class="legend-card">
+            <h3>Legenda das situações</h3>
+            <p>⚠ Aguardando análise</p>
+            <p>🔵 Em análise</p>
+            <p>✓ Situação resolvida</p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Vizinhança Contra a Dengue</p>
+        <small>Projeto acadêmico de prevenção comunitária</small>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
